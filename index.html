@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savory Bites - Fine Dining Experience</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      type="img/x-icon"
+      href="https://cdn2.vectorstock.com/i/1000x1000/45/66/restaurant-orange-circle-icon-design-vector-21964566.jpg"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand fw-bold logo-text" onclick="navigateTo('home')" style="cursor: pointer">
+          🍽️ Savory Bites
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" onclick="navigateTo('home')">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="navigateTo('login')">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="navigateTo('products')">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link position-relative" onclick="navigateTo('checkout')" title="Cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge rounded-pill bg-primary" id="cartCount">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+      <section
+        class="hero d-flex flex-column justify-content-center align-items-center text-center text-white"
+      >
+        <div class="container">
+          <h1 class="display-3 fw-bold mb-4 hero-title">Welcome to Savory Bites</h1>
+          <p class="lead mb-4 hero-subtitle">
+            Experience culinary excellence with every bite
+          </p>
+          <button class="btn btn-primary btn-lg px-5 py-3 rounded-pill cta-button" onclick="navigateTo('products')">
+            Order Now
+          </button>
+        </div>
+      </section>
+
+      <section class="promo-section py-5">
+        <div class="container">
+          <h2 class="text-center mb-5 section-title">Featured Specials</h2>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card h-100 shadow-sm border-0 promo-card">
+                <img
+                  src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=400&fit=crop"
+                  class="card-img-top"
+                  alt="Chef's Special"
+                  style="height: 200px; object-fit: cover;"
+                />
+                <div class="card-body">
+                  <h5 class="card-title text-primary">Chef's Special</h5>
+                  <p class="card-text">
+                    Try our exclusive seasonal menu crafted by our award-winning
+                    chefs
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 shadow-sm border-0 promo-card">
+                <img
+                  src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop"
+                  class="card-img-top"
+                  alt="Weekend Brunch"
+                  style="height: 200px; object-fit: cover;"
+                />
+                <div class="card-body">
+                  <h5 class="card-title text-primary">Weekend Brunch</h5>
+                  <p class="card-text">
+                    Join us every weekend for our famous brunch with bottomless
+                    mimosas
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 shadow-sm border-0 promo-card">
+                <img
+                  src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&h=400&fit=crop"
+                  class="card-img-top"
+                  alt="Happy Hour"
+                  style="height: 200px; object-fit: cover;"
+                />
+                <div class="card-body">
+                  <h5 class="card-title text-primary">Happy Hour</h5>
+                  <p class="card-text">
+                    Enjoy 50% off on selected appetizers and drinks from 5-7 PM
+                    daily
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+      <div class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-md-5 col-lg-4">
+            <div class="card shadow-lg border-0 login-card">
+              <div class="card-body p-4">
+                <h2 class="card-title text-center mb-4 text-primary">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                  <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input
+                      type="email"
+                      class="form-control custom-input"
+                      id="email"
+                      required
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <input
+                      type="password"
+                      class="form-control custom-input"
+                      id="password"
+                      required
+                      placeholder="Enter your password"
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 py-2">
+                    Login
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products/Menu Page -->
+    <div id="products" class="page">
+      <div class="container py-5">
+        <h2 class="text-center mb-5 section-title">Our Delicious Menu</h2>
+
+        <!-- Filter Section -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <button class="btn btn-outline-primary filter-btn active" onclick="filterByCategory('all')">
+            All Items
+          </button>
+          <button
+            class="btn btn-outline-primary filter-btn"
+            onclick="filterByCategory('Appetizers & Salads')"
+          >
+            Appetizers & Salads
+          </button>
+          <button class="btn btn-outline-primary filter-btn" onclick="filterByCategory('Main Courses')">
+            Main Courses
+          </button>
+          <button class="btn btn-outline-primary filter-btn" onclick="filterByCategory('Seafood')">
+            Seafood
+          </button>
+          <button class="btn btn-outline-primary filter-btn" onclick="filterByCategory('Desserts')">
+            Desserts
+          </button>
+          <button class="btn btn-outline-primary filter-btn" onclick="filterByCategory('Beverages')">
+            Beverages
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="searchInput"
+              placeholder="🔍 Search for dishes..."
+              oninput="searchProducts()"
+            />
+          </div>
+        </div>
+
+        <div id="menuByCategory"></div>
+      </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout" class="page">
+      <div class="container py-5">
+        <h2 class="text-center mb-5 section-title">Your Cart</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4" id="cartItems"></div>
+            <div class="card shadow-sm border-0 mb-4" id="cartTotal" style="display: none">
+              <div class="card-body">
+                <h3 class="d-flex justify-content-between align-items-center mb-0">
+                  <span>Total:</span>
+                  <span class="text-primary" id="totalPrice">$0.00</span>
+                </h3>
+              </div>
+            </div>
+            <div class="card shadow-lg border-0" id="paymentForm" style="display: none">
+              <div class="card-body p-4">
+                <h3 class="mb-4 text-primary">Payment Details</h3>
+                <form onsubmit="handlePayment(event)">
+                  <div class="mb-3">
+                    <label for="cardNumber" class="form-label">Card Number</label>
+                    <input
+                      type="text"
+                      class="form-control custom-input"
+                      id="cardNumber"
+                      required
+                      placeholder="1234 5678 9012 3456"
+                      maxlength="19"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="cardName" class="form-label">Cardholder Name</label>
+                    <input
+                      type="text"
+                      class="form-control custom-input"
+                      id="cardName"
+                      required
+                      placeholder="Peter Natig"
+                    />
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="expiry" class="form-label">Expiry Date</label>
+                      <input
+                        type="text"
+                        class="form-control custom-input"
+                        id="expiry"
+                        required
+                        placeholder="MM/YY"
+                        maxlength="5"
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="cvv" class="form-label">CVV</label>
+                      <input
+                        type="text"
+                        class="form-control custom-input"
+                        id="cvv"
+                        required
+                        placeholder="123"
+                        maxlength="3"
+                      />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 py-2">
+                    Pay Now
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="custom-footer mt-5">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <h5 class="text-primary mb-3">🍽️ Savory Bites</h5>
+            <p class="footer-text">
+              Experience culinary excellence with every bite. We serve the finest
+              dishes crafted with passion and fresh ingredients.
+            </p>
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="social-link" title="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+              <a href="#" class="social-link" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="#" class="social-link" title="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+              <a href="#" class="social-link" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <h5 class="text-primary mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#" class="footer-link" onclick="navigateTo('home')">Home</a>
+              </li>
+              <li class="mb-2">
+                <a href="#" class="footer-link" onclick="navigateTo('products')">Menu</a>
+              </li>
+              <li class="mb-2">
+                <a href="#" class="footer-link" onclick="navigateTo('login')">Login</a>
+              </li>
+              <li class="mb-2">
+                <a href="#" class="footer-link" onclick="navigateTo('checkout')">Cart</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <h5 class="text-primary mb-3">Opening Hours</h5>
+            <ul class="list-unstyled footer-text">
+              <li class="mb-2">Monday - Friday: 11:00 AM - 10:00 PM</li>
+              <li class="mb-2">Saturday: 10:00 AM - 11:00 PM</li>
+              <li class="mb-2">Sunday: 10:00 AM - 9:00 PM</li>
+              <li class="mb-2 mt-3 text-primary">Happy Hour: 5:00 PM - 7:00 PM</li>
+            </ul>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <h5 class="text-primary mb-3">Contact Us</h5>
+            <ul class="list-unstyled footer-text">
+              <li class="mb-2">📍 123 Gourmet Street</li>
+              <li class="mb-2">New York, NY 10001</li>
+              <li class="mb-2">📞 (555) 123-4567</li>
+              <li class="mb-2">✉️ info@savorybites.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-top border-secondary mt-4 pt-4 text-center footer-bottom">
+          <p class="mb-0">
+            &copy; 2025 Savory Bites Restaurant. All rights reserved. | Designed
+            with ❤️ for food lovers
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
